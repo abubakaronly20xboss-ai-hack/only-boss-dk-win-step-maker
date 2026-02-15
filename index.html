@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>20X VIP STEP MAKER</title>
+    <style>
+        body { background: #f0f4f8; color: #333; font-family: 'Segoe UI', sans-serif; margin: 0; padding: 15px; }
+        .card { background: #fff; border-radius: 25px; padding: 25px; box-shadow: 0 15px 35px rgba(0,0,0,0.1); border: 1px solid #e0e0e0; max-width: 450px; margin: auto; }
+        
+        /* Branding Fix */
+        h1 { color: #5d5fef; font-size: 24px; margin-bottom: 5px; text-transform: uppercase; font-weight: 900; }
+        .dev-boss { 
+            color: #d4af37; 
+            font-weight: 900; 
+            font-size: 16px; 
+            margin-bottom: 25px; 
+            display: block; 
+            text-transform: uppercase; /* বড় হাতের অক্ষরে করার জন্য */
+            letter-spacing: 1px;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 10px;
+        }
+
+        .input-box { width: 100%; padding: 15px; margin-bottom: 15px; border-radius: 12px; border: 2px solid #eee; font-size: 16px; box-sizing: border-box; transition: 0.4s; }
+        .input-box:focus { border-color: #5d5fef; outline: none; }
+        
+        .main-btn { 
+            width: 100%; 
+            padding: 16px; 
+            background: linear-gradient(135deg, #5d5fef, #a5a6ff); 
+            border: none; 
+            border-radius: 12px; 
+            color: #fff; 
+            font-size: 20px; 
+            font-weight: 900; 
+            cursor: pointer; 
+            box-shadow: 0 8px 20px rgba(93, 95, 239, 0.3);
+            text-transform: uppercase;
+        }
+        
+        .res-area { margin-top: 25px; text-align: left; }
+        .step-row { background: #f9f9ff; padding: 15px; border-radius: 12px; margin-bottom: 10px; display: flex; justify-content: space-between; border-left: 6px solid #5d5fef; }
+        .step-label { font-weight: bold; color: #555; }
+        .step-val { font-weight: 900; color: #2ecc71; font-size: 18px; }
+
+        /* Rules Update */
+        .vip-rules { margin-top: 30px; background: #fffdf5; padding: 20px; border-radius: 15px; border: 2px dashed #d4af37; text-align: left; }
+        .rule-title { color: #d4af37; font-weight: 900; margin-bottom: 12px; display: block; font-size: 18px; text-transform: uppercase; }
+        .rule-item { font-size: 14px; color: #444; margin-bottom: 8px; line-height: 1.6; font-weight: 600; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h1>𝟮𝟬𝗫 𝗩𝗜𝗣 𝗦𝗧𝗘𝗣 𝗠𝗔𝗞𝗘𝗥 ✅</h1>
+    <span class="dev-boss">DEVELOPER ABU BAKAR ONLY BOSS 🔥</span>
+    
+    <input type="number" id="balance" class="input-box" placeholder="আপনার টোটাল ব্যালেন্স">
+    <input type="number" id="steps" class="input-box" placeholder="কয়টি স্টেপ খেলবেন?">
+    
+    <button class="main-btn" onclick="makePlan()">CREATE PLAN 🚀</button>
+
+    <div id="display" class="res-area"></div>
+
+    <div class="vip-rules">
+        <span class="rule-title">⚠️ VIP INVESTMENT RULES:</span>
+        <div class="rule-item">১. সবসময় ৭-৮ স্টেপ ব্যাকআপ রেখে ট্রেড শুরু করুন।</div>
+        <div class="rule-item">২. একবার উইন হলে আবার ১ম স্টেপ থেকে শুরু করুন।</div>
+        <div class="rule-item">৩. লোভে পড়ে বড় অ্যামাউন্ট একবারে ধরবেন না।</div>
+        <div class="rule-item">৪. ১০০% প্রফিটের জন্য ধৈর্য ধরে প্ল্যান ফলো করুন।</div>
+        <div class="rule-item">৫. আপনার আপলাইনের গাইডলাইন অনুযায়ী কাজ করুন। ✅</div>
+
+    </div>
+</div>
+
+<script>
+    function makePlan() {
+        let b = parseFloat(document.getElementById('balance').value);
+        let s = parseInt(document.getElementById('steps').value);
+        let d = document.getElementById('display');
+        d.innerHTML = "";
+
+        if(b > 0 && s > 0) {
+            let base = b / (Math.pow(2, s) - 1);
+            for(let i = 1; i <= s; i++) {
+                let amt = Math.ceil(base * Math.pow(2, i-1));
+                d.innerHTML += `
+                    <div class="step-row">
+                        <span class="step-label">STEP ${i}</span>
+                        <span class="step-val">${amt} ৳</span>
+                    </div>`;
+            }
+        } else {
+            alert("সঠিকভাবে তথ্য দিন ভাই!");
+        }
+    }
+</script>
+
+</body>
+</html>
